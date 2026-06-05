@@ -1,0 +1,202 @@
+R1-MoCo-Stadium>
+R1-MoCo-Stadium>enable
+R1-MoCo-Stadium#show run
+Building configuration...
+
+Current configuration : 4594 bytes
+!
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R1-MoCo-Stadium
+!
+!
+!
+!
+ip dhcp excluded-address 10.10.10.1 10.10.10.20
+ip dhcp excluded-address 10.10.20.1 10.10.20.20
+ip dhcp excluded-address 10.10.30.1 10.10.30.20
+ip dhcp excluded-address 10.10.50.1 10.10.50.20
+ip dhcp excluded-address 10.10.60.1 10.10.60.20
+ip dhcp excluded-address 10.10.70.1 10.10.70.20
+ip dhcp excluded-address 10.10.99.1 10.10.99.20
+!
+ip dhcp pool Guest_WiFi
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ dns-server 8.8.8.8
+ip dhcp pool Security
+ network 10.10.20.0 255.255.255.0
+ default-router 10.10.20.1
+ dns-server 8.8.8.8
+ip dhcp pool Staff
+ network 10.10.30.0 255.255.255.0
+ default-router 10.10.30.1
+ dns-server 8.8.8.8
+ip dhcp pool AV_Equipment
+ network 10.10.50.0 255.255.255.0
+ default-router 10.10.50.1
+ dns-server 8.8.8.8
+ip dhcp pool Vendors
+ network 10.10.60.0 255.255.255.0
+ default-router 10.10.60.1
+ dns-server 8.8.8.8
+ip dhcp pool Stadium_Operations
+ network 10.10.70.0 255.255.255.0
+ default-router 10.10.70.1
+ dns-server 8.8.8.8
+ip dhcp pool Infrastructure_Management
+ network 10.10.99.0 255.255.255.0
+ default-router 10.10.99.1
+ dns-server 8.8.8.8
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0/0
+ description Trunk_To_Core_Switch
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/0.10
+ description Guest_WiFi
+ encapsulation dot1Q 10
+ ip address 10.10.10.1 255.255.255.0
+ ip access-group Guest_ACL in
+!
+interface GigabitEthernet0/0/0.20
+ description Security
+ encapsulation dot1Q 20
+ ip address 10.10.20.1 255.255.255.0
+ ip access-group Security_ACL in
+!
+interface GigabitEthernet0/0/0.30
+ description Staff
+ encapsulation dot1Q 30
+ ip address 10.10.30.1 255.255.255.0
+ ip access-group Staff_ACL in
+!
+interface GigabitEthernet0/0/0.50
+ description AV_Equipment
+ encapsulation dot1Q 50
+ ip address 10.10.50.1 255.255.255.0
+ ip access-group AV_Equipment_ACL in
+!
+interface GigabitEthernet0/0/0.60
+ description Vendors
+ encapsulation dot1Q 60
+ ip address 10.10.60.1 255.255.255.0
+ ip access-group Vendor_ACL in
+!
+interface GigabitEthernet0/0/0.70
+ description Stadium_Operations
+ encapsulation dot1Q 70
+ ip address 10.10.70.1 255.255.255.0
+!
+interface GigabitEthernet0/0/0.99
+ description Infrastructure_Management
+ encapsulation dot1Q 99
+ ip address 10.10.99.1 255.255.255.0
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended Guest_ACL
+ deny ip 10.10.10.0 0.0.0.255 10.10.20.0 0.0.0.255
+ deny ip 10.10.10.0 0.0.0.255 10.10.30.0 0.0.0.255
+ deny ip 10.10.10.0 0.0.0.255 10.10.50.0 0.0.0.255
+ deny ip 10.10.10.0 0.0.0.255 10.10.60.0 0.0.0.255
+ deny ip 10.10.10.0 0.0.0.255 10.10.70.0 0.0.0.255
+ deny ip 10.10.10.0 0.0.0.255 10.10.99.0 0.0.0.255
+ permit ip any any
+ip access-list extended Security_ACL
+ deny ip 10.10.20.0 0.0.0.255 10.10.10.0 0.0.0.255
+ deny ip 10.10.20.0 0.0.0.255 10.10.30.0 0.0.0.255
+ deny ip 10.10.20.0 0.0.0.255 10.10.50.0 0.0.0.255
+ deny ip 10.10.20.0 0.0.0.255 10.10.60.0 0.0.0.255
+ deny ip 10.10.20.0 0.0.0.255 10.10.99.0 0.0.0.255
+ deny ip 10.10.20.0 0.0.0.255 10.10.70.0 0.0.0.255
+ permit ip any any
+ip access-list extended Staff_ACL
+ permit ip 10.10.30.0 0.0.0.255 10.10.60.0 0.0.0.255
+ deny ip 10.10.30.0 0.0.0.255 10.10.10.0 0.0.0.255
+ deny ip 10.10.30.0 0.0.0.255 10.10.20.0 0.0.0.255
+ deny ip 10.10.30.0 0.0.0.255 10.10.50.0 0.0.0.255
+ deny ip 10.10.30.0 0.0.0.255 10.10.99.0 0.0.0.255
+ deny ip 10.10.30.0 0.0.0.255 10.10.70.0 0.0.0.255
+ permit ip any any
+ip access-list extended Vendor_ACL
+ deny ip 10.10.60.0 0.0.0.255 10.10.10.0 0.0.0.255
+ deny ip 10.10.60.0 0.0.0.255 10.10.20.0 0.0.0.255
+ deny ip 10.10.60.0 0.0.0.255 10.10.30.0 0.0.0.255
+ deny ip 10.10.60.0 0.0.0.255 10.10.50.0 0.0.0.255
+ deny ip 10.10.60.0 0.0.0.255 10.10.99.0 0.0.0.255
+ deny ip 10.10.60.0 0.0.0.255 10.10.70.0 0.0.0.255
+ permit ip any any
+ip access-list extended AV_Equipment_ACL
+ deny ip 10.10.50.0 0.0.0.255 10.10.10.0 0.0.0.255
+ deny ip 10.10.50.0 0.0.0.255 10.10.20.0 0.0.0.255
+ deny ip 10.10.50.0 0.0.0.255 10.10.30.0 0.0.0.255
+ deny ip 10.10.50.0 0.0.0.255 10.10.60.0 0.0.0.255
+ deny ip 10.10.50.0 0.0.0.255 10.10.99.0 0.0.0.255
+ deny ip 10.10.50.0 0.0.0.255 10.10.70.0 0.0.0.255
+ permit ip any any
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
+
+R1-MoCo-Stadium#
